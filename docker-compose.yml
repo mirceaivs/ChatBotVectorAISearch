@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  oracle-vector-db:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-23ai-test
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PWD=ParolaTaSuperSecr3t4!
+    volumes:
+      - ./setup_user.sql:/opt/oracle/scripts/startup/setup_user.sql
+      - oracle_test_data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "/opt/oracle/checkDBStatus.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  oracle_test_data:

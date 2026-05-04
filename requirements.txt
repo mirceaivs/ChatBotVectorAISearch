@@ -1,0 +1,11 @@
+langchain-google-vertexai>=1.0.5
+langchain-community>=0.2.0
+langchain-core>=0.2.0
+python-dotenv>=1.0.1
+oracledb>=2.2.0
+## Creează mediul virtual: python -m venv venv
+
+# Activează-l (dacă ești în Command Prompt): venv\Scripts\activate.bat
+
+# SAU dacă ești în PowerShell: .\venv\Scripts\Activate.ps1
+#pip install -r requirements.txt
